@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>チュウニズム ランダム楽曲おみくじ</title>
+
+  <!-- X (Twitter) などでリンクを貼ったときに表示されるカード設定 -->
+  <meta property="og:title" content="チュウニズム ランダム楽曲ジャンプ">
+  <meta property="og:description" content="リンクを踏むとチュウニズム攻略Wikiの楽曲ページにランダムで飛びます！">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+
+  <!-- 楽曲リストの読み込み -->
+  <script src="./songs.js"></script>
+  <script>
+    (function () {
+      const BASE_URL = "https://wikiwiki.jp/chunithmwiki/";
+
+      // songs.js が読み込めていない場合のフォールバック
+      if (typeof CHUNITHM_SONGS === "undefined" || CHUNITHM_SONGS.length === 0) {
+        window.location.replace(BASE_URL);
+        return;
+      }
+
+      // ランダムに1曲選出
+      const randomSong = CHUNITHM_SONGS[Math.floor(Math.random() * CHUNITHM_SONGS.length)];
+      
+      // WikiのURLを生成（既にエンコード済みのパスか、生曲名かで自動判定）
+      const path = randomSong.includes("%") ? randomSong : encodeURIComponent(randomSong);
+      const targetUrl = BASE_URL + path;
+
+      // ブラウザ履歴に残さず即座にリダイレクト
+      window.location.replace(targetUrl);
+    })();
+  </script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 20vh; color: #333;">
+  <p>ランダムな楽曲ページへ移動しています...</p>
+  <noscript>
+    <p>JavaScriptを有効にしてアクセスしてください。</p>
+  </noscript>
+</body>
+</html>
